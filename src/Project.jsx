@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { Link } from "react-router-dom";
 
 /* =====================================================================
    PROJECTS PAGE
@@ -1496,20 +1497,21 @@ export default function Project() {
           "--knob-left": isLight ? "2px" : "26px",
         }}
       >
-        <a href="/" className="navbar-logo-link" style={{ display: "flex", alignItems: "center" }}>
+        <Link to="/" className="navbar-logo-link" style={{ display: "flex", alignItems: "center" }}>
           <img
             src={NAV_LOGO_SRC}
             alt="Logo"
             className="navbar-logo"
             style={{ "--logo-size": `${navLogoSize}px` }}
           />
-        </a>
+        </Link>
 
         {!isMobile && (
           <ul className="navbar-tabs">
             {NAV_TABS.map((tab) => (
               <li key={tab.label}>
-                <a href={tab.href} className="navbar-tab">{tab.label}</a>
+<Link to={tab.href} className="navbar-tab">{tab.label}</Link>
+
               </li>
             ))}
           </ul>
@@ -1568,9 +1570,9 @@ export default function Project() {
           <ul className="mobile-dropdown-tabs">
             {NAV_TABS.map((tab) => (
               <li key={tab.label}>
-                <a href={tab.href} className="mobile-dropdown-tab" onClick={() => setIsMenuOpen(false)}>
+                <Link to={tab.href} className="mobile-dropdown-tab" onClick={() => setIsMenuOpen(false)}>
                   {tab.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
