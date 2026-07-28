@@ -1,48 +1,30 @@
-import { useRef, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./Home.jsx";
-import About from "./About.jsx";
-import Project from "./Project.jsx";
-import Blog from "./Blog.jsx";
+import React, { useState } from "react";
+import { GoogleFonts } from "./components/Shared";
+import LoginModal from "./components/LoginModal";
+import HomePage from "./pages/Home";
+import MarketplacePage from "./pages/Marketplace";
+import BusinessRegistrationPage from "./pages/BusinessRegistration";
+import SellerDashboard from "./pages/SellerDashboard";
+import { theme } from "./theme";
 
 export default function App() {
-  const audioRef = useRef(null);
+  const [page, setPage] = useState("home");
+  const [showLogin, setShowLogin] = useState(false);
+  const [businessName, setBusinessName] = useState("Your business");
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    // Most browsers block audio-with-sound autoplay until the user
-    // interacts with the page. Try to play immediately; if it's
-    // blocked, fall back to starting on the first click/keypress.
-    const tryPlay = () => audio.play().catch(() => {});
-
-    tryPlay();
-
-    const resumeOnInteraction = () => {
-      tryPlay();
-      window.removeEventListener("click", resumeOnInteraction);
-      window.removeEventListener("keydown", resumeOnInteraction);
-    };
-
-    window.addEventListener("click", resumeOnInteraction);
-    window.addEventListener("keydown", resumeOnInteraction);
-
-    return () => {
-      window.removeEventListener("click", resumeOnInteraction);
-      window.removeEventListener("keydown", resumeOnInteraction);
-    };
-  }, []);
+  function goTo(next, payload) {
+    if (payload?.businessName) setBusinessName(payload.businessName);
+    setPage(next);
+  }
 
   return (
-    <BrowserRouter>
-      <audio ref={audioRef} src="/theme.mp3" loop autoPlay />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Project />} />
-        <Route path="/blog" element={<Blog />} />
-      </Routes>
-    </BrowserRouter>
+    <div style={{ fontFamily: theme.fontBody, minHeight: "100vh", position: "relative" }}>
+      <GoogleFonts />
+      {page === "home" && <HomePage goTo={goTo} openLogin={() => setShowLogin(true)} />}
+      {page === "marketplace" && <MarketplacePage goTo={goTo} />}
+      {page === "register" && <BusinessRegistrationPage goTo={goTo} />}
+      {page === "dashboard" && <SellerDashboard goTo={goTo} businessName={businessName} />}
+      {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
+    </div>
   );
 }

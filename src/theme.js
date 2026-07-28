@@ -1,0 +1,16 @@
+export const theme = {
+  wine: "#7d1935",
+  wineDark: "#591024",
+  wineLight: "#9c2c48",
+  wineTint: "#f6e7ea",
+  cream: "#fdf7f1",
+  creamDark: "#f6ece0",
+  gold: "#c98a3e",
+  goldLight: "#e8b876",
+  ink: "#2a1f22",
+  inkSoft: "#6b5c60",
+  line: "#ecdfd8",
+  white: "#ffffff",
+  fontDisplay: "'Poppins', sans-serif",
+  fontBody: "'Inter', sans-serif",
+};
